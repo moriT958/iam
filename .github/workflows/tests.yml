@@ -1,11 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-  # Also the first step of a release (see deploy.yml).
+  # On pushes to main, deploy.yml calls this.
   workflow_call:
 
 # Nothing here needs to write to the repository, so keep the token read-only.
