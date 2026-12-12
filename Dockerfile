@@ -5,7 +5,6 @@ WORKDIR /app/web
 RUN npm install -g pnpm@10
 
 COPY web/pnpm-workspace.yaml web/package.json web/pnpm-lock.yaml ./
-COPY web/packages/font-subset/package.json packages/font-subset/package.json
 RUN pnpm install --frozen-lockfile
 
 COPY web/ ./

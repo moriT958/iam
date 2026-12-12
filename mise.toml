@@ -10,7 +10,7 @@ go = "1.27"
 description = "Install frontend dependencies"
 dir = "web"
 run = "pnpm install --frozen-lockfile"
-sources = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "packages/*/package.json"]
+sources = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
 outputs = ["node_modules/.modules.yaml"]
 
 [tasks."web:dev"]
@@ -24,7 +24,7 @@ description = "Build the site into web/dist (embedded into the Go binary)"
 depends = ["web:install"]
 dir = "web"
 run = "pnpm build"
-sources = ["src/**/*", "public/**/*", "packages/**/*", "plugins/**/*", "scripts/**/*", "index.html", "vite.config.ts", "tsconfig.json", "package.json"]
+sources = ["src/**/*", "public/**/*", "fonts/**/*", "plugins/**/*", "scripts/**/*", "index.html", "vite.config.ts", "tsconfig.json", "package.json"]
 outputs = ["dist/index.html"]
 
 [tasks."web:fmt"]

@@ -15,3 +15,6 @@ pnpm-debug.log*
 
 # prerender scratch output
 dist-ssr/
+
+# generated from fonts/ by plugins/font.ts
+src/assets/fonts/
