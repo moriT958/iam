@@ -1,7 +1,6 @@
 import { Activities } from "@/components/Activities";
 import { Content } from "@/components/Content";
 import { Profile, type ProfileData } from "@/components/Profile";
-import { PageHeading } from "@/components/PageHeading";
 import { posts } from "@/lib/posts.ts";
 
 const profile: ProfileData = {
@@ -23,10 +22,7 @@ const profile: ProfileData = {
 export function HomePage() {
   return (
     <Content top={36}>
-      <PageHeading title="morit958.com" />
-      <div className="mt-6">
-        <Profile {...profile} />
-      </div>
+      <Profile {...profile} />
       <Activities posts={posts} />
     </Content>
   );
