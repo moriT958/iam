@@ -9,8 +9,8 @@ const ROOT = join(PKG_DIR, "../..");
 const FULL_FONT = join(PKG_DIR, "fonts/plemol-jp-full.woff2");
 const OUT_FONT = join(ROOT, "src/assets/fonts/plemol-jp.woff2");
 
-const SCAN_EXTS = new Set([".md", ".astro", ".ts", ".tsx"]);
-const SKIP_DIRS = new Set(["node_modules", ".astro", "dist", ".git"]);
+const SCAN_EXTS = new Set([".md", ".ts", ".tsx"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "dist-ssr", ".git"]);
 
 async function collectUnicodes(): Promise<string> {
   const codepoints = new Set<number>();

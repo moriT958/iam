@@ -4,7 +4,7 @@ pnpm = "10"
 go = "1.27"
 
 # ========================================
-# Web (Astro)
+# Web (Vite + React)
 # ========================================
 [tasks."web:install"]
 description = "Install frontend dependencies"
@@ -14,17 +14,17 @@ sources = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "packages/*/
 outputs = ["node_modules/.modules.yaml"]
 
 [tasks."web:dev"]
-description = "Start the Astro dev server (http://localhost:4321)"
+description = "Start the Vite dev server (http://localhost:5173)"
 depends = ["web:install"]
 dir = "web"
 run = "pnpm dev"
 
 [tasks."web:build"]
-description = "Build the Astro site into web/dist (embedded into the Go binary)"
+description = "Build the site into web/dist (embedded into the Go binary)"
 depends = ["web:install"]
 dir = "web"
 run = "pnpm build"
-sources = ["src/**/*", "public/**/*", "packages/**/*", "astro.config.mjs", "tsconfig.json", "package.json"]
+sources = ["src/**/*", "public/**/*", "packages/**/*", "plugins/**/*", "scripts/**/*", "index.html", "vite.config.ts", "tsconfig.json", "package.json"]
 outputs = ["dist/index.html"]
 
 [tasks."web:fmt"]
@@ -46,7 +46,7 @@ dir = "web"
 run = "pnpm lint"
 
 [tasks."web:check"]
-description = "Type-check the frontend with astro check"
+description = "Type-check the frontend with tsc"
 depends = ["web:install"]
 dir = "web"
 run = "pnpm check"
@@ -126,4 +126,4 @@ run = "docker build -t iam:dev ."
 
 [tasks.clean]
 description = "Remove build artifacts"
-run = "rm -rf web/dist web/.astro bin"
+run = "rm -rf web/dist web/dist-ssr bin"

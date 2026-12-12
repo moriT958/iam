@@ -20,8 +20,8 @@ func (s Slugs) Has(slug string) bool {
 	return ok
 }
 
-// LoadSlugs reads the manifest that Astro emits at build time
-// (web/src/pages/posts.json.ts), so the server accepts likes only for real posts.
+// LoadSlugs reads the manifest that the web build emits (web/scripts/prerender.ts)
+// (web/scripts/prerender.ts), so the server accepts likes only for real posts.
 func LoadSlugs(fsys fs.FS, name string) (Slugs, error) {
 	data, err := fs.ReadFile(fsys, name)
 	if err != nil {

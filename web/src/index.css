@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./article.css";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@font-face {
+  font-family: "PlemolJP";
+  src: url("./assets/fonts/plemol-jp.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Palette: ayu light in light mode, One Dark in dark mode (which follows the
+ * system setting). shadcn's semantic tokens are mapped onto these colours:
+ *   primary            = the orange accent
+ *   accent             = hover background (shadcn's "accent" is a hover tint)
+ *   muted / card       = the two panel shades
+ * Colours shadcn has no slot for (teal, blue, ...) are exposed as extra tokens.
+ */
+:root {
+  color-scheme: light;
+  --background: #f8f9fa;
+  --foreground: #5c6166;
+  --pill-border: #6b7d8f1f;
+  --pill-bg: #fafafa8c;
+  --card: #fafafa;
+  --card-foreground: #5c6166;
+  --popover: #fafafa;
+  --popover-foreground: #5c6166;
+  --primary: #fa8d3e;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f6f7;
+  --secondary-foreground: #5c6166;
+  --muted: #f5f6f7;
+  --muted-foreground: #828e9f;
+  --accent: #6b7d8f0f;
+  --accent-foreground: #5c6166;
+  --destructive: #f07171;
+  --border: #6b7d8f1f;
+  --input: #6b7d8f47;
+  --ring: #fa8d3e59;
+  --radius: 0.625rem;
+
+  --border-strong: #6b7d8f47;
+  --dim: #787b8099;
+  --primary-soft: #fa8d3e1a;
+  --primary-border: #fa8d3e59;
+  --blue: #399ee6;
+  --teal: #4cbf99;
+  --purple: #a37acc;
+  /* Likes. ayu "markup", the closest it has to pink; One Dark's red in dark. */
+  --pink: #f07171;
+  --pink-soft: #f071711a;
+  --pink-border: #f0717159;
+
+  --code-string: #86b300;
+  --code-func: #f2a300;
+  --code-keyword: #ff7e33;
+
+  --search-overlay-bg: rgba(0, 0, 0, 0.25);
+  --search-panel-bg: #fafafaf7;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* One Dark */
+  :root {
+    color-scheme: dark;
+    --background: #282c34;
+    --foreground: #abb2bf;
+    --pill-border: #abb2bf1a;
+    --pill-bg: #abb2bf0f;
+    --card: #21252b;
+    --card-foreground: #abb2bf;
+    --popover: #21252b;
+    --popover-foreground: #abb2bf;
+    --primary: #d19a66;
+    --primary-foreground: #282c34;
+    --secondary: #21252b;
+    --secondary-foreground: #abb2bf;
+    --muted: #21252b;
+    --muted-foreground: #7f848e;
+    --accent: #abb2bf0d;
+    --accent-foreground: #abb2bf;
+    --destructive: #e06c75;
+    --border: #3e4451;
+    --input: #4b5263;
+    --ring: #d19a666b;
+
+    --border-strong: #4b5263;
+    --dim: #99adbf8c;
+    --primary-soft: #d19a6624;
+    --primary-border: #d19a666b;
+    --blue: #61afef;
+    --teal: #56b6c2;
+    --purple: #c678dd;
+    --pink: #e06c75;
+    --pink-soft: #e06c7524;
+    --pink-border: #e06c756b;
+
+    --code-string: #98c379;
+    --code-func: #61afef;
+    --code-keyword: #c678dd;
+
+    --search-overlay-bg: rgba(0, 0, 0, 0.6);
+    --search-panel-bg: #21252bf5;
+  }
+}
+
+@theme inline {
+  --font-sans: "PlemolJP", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-border-strong: var(--border-strong);
+  --color-dim: var(--dim);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-border: var(--primary-border);
+  --color-blue: var(--blue);
+  --color-teal: var(--teal);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-border: var(--pink-border);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply overflow-x-hidden bg-background text-foreground;
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    body {
+      zoom: 0.9;
+    }
+  }
+}

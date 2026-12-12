@@ -1,4 +1,4 @@
-// Command iam serves the personal website (a statically built Astro site) and
+// Command iam serves the personal website (a statically built site) and
 // its like API as a single binary.
 package main
 

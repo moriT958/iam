@@ -18,7 +18,7 @@ const (
 
 // immutablePrefixes are paths whose file names are content-hashed or never
 // change, so browsers and Cloudflare may cache them forever.
-var immutablePrefixes = []string{"/_astro/", "/fonts/", "/images/", "/favicon."}
+var immutablePrefixes = []string{"/assets/", "/fonts/", "/images/", "/favicon."}
 
 func init() {
 	// The platform mime database is not guaranteed to exist in a distroless image.
@@ -29,7 +29,7 @@ func init() {
 	_ = mime.AddExtensionType(".xml", "application/xml")
 }
 
-// staticHandler serves a built Astro site. It resolves requests like nginx's
+// staticHandler serves a built site. It resolves requests like nginx's
 // `try_files $uri $uri/ =404`: a file is served as is, a directory serves its
 // index.html, and anything else is a 404 (using 404.html when present).
 type staticHandler struct {

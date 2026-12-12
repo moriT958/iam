@@ -14,7 +14,7 @@ var zeroTime time.Time
 
 // Config holds the dependencies of the application handler.
 type Config struct {
-	// Site is the built Astro site (web/dist).
+	// Site is the built site (web/dist).
 	Site fs.FS
 	// Likes serves /api/likes. Optional: the API is not mounted when nil.
 	Likes *like.Handler
