@@ -1,4 +1,4 @@
-# Build the Astro site (web/dist).
+# Build the site (web/dist).
 FROM node:24.22.1-alpine AS web
 WORKDIR /app/web
 

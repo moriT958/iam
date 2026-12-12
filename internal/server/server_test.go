@@ -14,7 +14,7 @@ func newTestServer() http.Handler {
 	site := fstest.MapFS{
 		"index.html":            {Data: []byte("<h1>home</h1>")},
 		"posts/foo/index.html":  {Data: []byte("<h1>foo</h1>")},
-		"_astro/app.abc123.css": {Data: []byte("body{}")},
+		"assets/app.abc123.css": {Data: []byte("body{}")},
 		"fonts/plemol.woff2":    {Data: []byte("wOF2....")},
 		"images/me.webp":        {Data: []byte("RIFF....WEBP")},
 		"favicon.svg":           {Data: []byte("<svg/>")},
@@ -113,7 +113,7 @@ func TestCacheControl(t *testing.T) {
 		{"/", "public, no-cache"},
 		{"/posts/foo/", "public, no-cache"},
 		{"/rss.xml", "public, no-cache"},
-		{"/_astro/app.abc123.css", immutable},
+		{"/assets/app.abc123.css", immutable},
 		{"/fonts/plemol.woff2", immutable},
 		{"/images/me.webp", immutable},
 		{"/favicon.svg", immutable},
@@ -132,7 +132,7 @@ func TestContentType(t *testing.T) {
 	h := newTestServer()
 	tests := map[string]string{
 		"/":                      "text/html",
-		"/_astro/app.abc123.css": "text/css",
+		"/assets/app.abc123.css": "text/css",
 		"/fonts/plemol.woff2":    "font/woff2",
 		"/images/me.webp":        "image/webp",
 		"/favicon.svg":           "image/svg+xml",
@@ -221,7 +221,7 @@ func TestSecurityHeaders(t *testing.T) {
 		method, path string
 	}{
 		{http.MethodGet, "/"},
-		{http.MethodGet, "/_astro/app.abc123.css"},
+		{http.MethodGet, "/assets/app.abc123.css"},
 		{http.MethodGet, "/missing"},
 		{http.MethodPost, "/"},
 		{http.MethodGet, "/healthz"},

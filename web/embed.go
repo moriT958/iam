@@ -1,4 +1,4 @@
-// Package web embeds the statically built Astro site (web/dist).
+// Package web embeds the statically built site (web/dist).
 //
 // dist is produced by `pnpm build` and is not tracked by git, so the frontend
 // must be built before this package (and therefore the Go binary) compiles.

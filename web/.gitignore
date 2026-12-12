@@ -1,9 +1,6 @@
 # build output
 dist/
 
-# generated types
-.astro/
-
 # dependencies
 node_modules/
 
@@ -15,3 +12,6 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+
+# prerender scratch output
+dist-ssr/
