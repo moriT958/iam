@@ -8,7 +8,7 @@ draft: true
 
 ## PlemolJP Console NF とは
 
-PlemolJP は IBM Plex Mono と源ノ角ゴシックを合成した等幅フォント。Console NF は Nerd Fonts グリフを内包したバリアント。
+PlemolJP は IBM Plex Mono と IBM Plex Sans JP を合成した等幅フォント。Console NF は Nerd Fonts グリフを内包したバリアント。
 
 ## インストール
 
