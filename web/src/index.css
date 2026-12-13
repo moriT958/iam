@@ -155,10 +155,6 @@
     @apply border-border outline-ring/50;
     box-sizing: border-box;
   }
-  html,
-  body {
-    overscroll-behavior-y: none;
-  }
   html {
     @apply font-sans;
   }
