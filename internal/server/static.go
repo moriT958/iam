@@ -27,6 +27,7 @@ func init() {
 	_ = mime.AddExtensionType(".webp", "image/webp")
 	_ = mime.AddExtensionType(".svg", "image/svg+xml")
 	_ = mime.AddExtensionType(".xml", "application/xml")
+	_ = mime.AddExtensionType(".txt", "text/plain; charset=utf-8")
 }
 
 // staticHandler serves a built site. It resolves requests like nginx's
